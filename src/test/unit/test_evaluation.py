@@ -10,7 +10,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[2]
 EVAL_PATH = SRC / "evaluation" / "evaluate.py"
-DATA_PATH = SRC / "evaluation" / "实验数据.json"
+DATA_PATH = SRC / "evaluation" / "sample_data.json"
 
 
 def load_evaluation():

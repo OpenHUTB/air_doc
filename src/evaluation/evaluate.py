@@ -13,7 +13,7 @@
 2) 读取该 JSON，按模块和权重计算六个实验分与总评。
 
 用法：
-    python evaluate.py                         # 生成 实验数据.json，并评分
+    python evaluate.py                         # 生成 sample_data.json，并评分
     python evaluate.py --emit-json 数据.json   # 只生成 JSON
     python evaluate.py --score 数据.json       # 只评分
 """
@@ -355,7 +355,7 @@ def main():
     args = parser.parse_args()
 
     base = os.path.dirname(os.path.abspath(__file__))
-    data_path = os.path.join(base, "实验数据.json")
+    data_path = os.path.join(base, "sample_data.json")
     result_path = os.path.join(base, "评分结果.json")
 
     if args.emit_json:
