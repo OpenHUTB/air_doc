@@ -1,12 +1,12 @@
 # 空地一体协同智能载具虚拟仿真实验教程（Ubuntu / OpenHUTB）
 
-> 本教程在 **Ubuntu** 上带你在 **OpenHUTB/hutb 官方包** 中跑通“地面车辆 + 无人机”的空地一体实验：先看到车机同框，再按六个模块完成场景构建、感知决策、无人机、空地协同、交通场景和 AI 辅助开发。
+> 本教程在 **Ubuntu** 上带你在 [OpenHUTB/hutb 官方包](https://github.com/OpenHUTB/hutb) 中跑通“地面车辆 + 无人机”的空地一体实验：先看到车机同框，再按 6 个模块完成场景构建、感知决策、无人机、空地协同、交通场景和 AI 辅助开发。
 >
-> **路径说明（务必先看）**：模拟器安装入口始终使用 OpenHUTB 主页的 `https://openhutb.github.io/dl.sh`，本文没有改成其他下载源。教程里有两套脚本根目录，不能混用：
-> - `hutb/PythonAPI/...`：`dl.sh` 下载的模拟器包，空地一体脚本和 8 个分步教程在 `PythonAPI/examples/air/`。
-> - `doc/src/...`：`OpenHUTB/doc` 文档仓库，感知、规划、交通类示例脚本在这里，**不在** `hutb/PythonAPI/examples/`。
+> 教程里有两套脚本根目录，不能混用：
+> 
+> - [hutb/PythonAPI/*](https://github.com/OpenHUTB/hutb/tree/hutb/PythonAPI)：默认使用命令行下载的模拟器包，空地一体脚本和 8 个分步教程在 [PythonAPI/examples/air/](https://github.com/OpenHUTB/hutb/tree/hutb/PythonAPI/examples/air)。
+> - [doc/src/*](https://github.com/OpenHUTB/doc/tree/master/src)：[OpenHUTB/doc](https://github.com/OpenHUTB/doc) 文档仓库，感知、规划、交通类示例脚本在这里，**不在** [hutb/PythonAPI/examples/](https://github.com/OpenHUTB/hutb/tree/hutb/PythonAPI/examples)。
 >
-> air_doc 上的 Carla-Air 预编译包使用 `CarlaAir.sh` 和 `examples/`，目录布局与本教程的 hutb 包不同；本教程仍按 OpenHUTB 主页的 hutb 包编写。
 
 ## 实验基本信息
 
@@ -18,8 +18,7 @@
 | 实验课时 | 课程 32 学时，实验 16 学时 |
 | 实验模块 | 6 个模块、29 个交互步骤 |
 | 知识点 | 8 个 |
-| 仿真底座 | OpenHUTB/hutb（已集成 CARLA + AirSim 空地一体与无人机插件） |
-| 模拟器获取 | `https://openhutb.github.io/dl.sh` |
+| 仿真底座 | OpenHUTB/hutb |
 | Python 接口 | 使用包内 `PythonAPI/carla/dist` 里的 wheel |
 | 开源许可 | MIT |
 
@@ -27,7 +26,7 @@
 
 完成本实验后，你将能够：
 
-- 理解 OpenHUTB/hutb 中 CARLA 与 AirSim 单进程空地一体仿真的基本架构，说清两者如何共享同一世界、同一套物理与传感器时间戳。
+- 理解 OpenHUTB/hutb 中 Carla 与 AirSim 单进程空地一体仿真的基本架构，说清两者如何共享同一世界、同一套物理与传感器时间戳。
 - 独立启动仿真环境，完成路网生成、场景保存、车辆与无人机连接。
 - 配置相机、激光雷达、毫米波雷达等传感器，完成目标检测、点云可视化与多传感器数据采集。
 - 编写 Python 脚本控制车辆与无人机，完成路径跟踪、航点飞行、多机编队与空地协同任务。
@@ -90,7 +89,7 @@ sudo apt install -y git wget curl tar unzip build-essential python3-pip python3-
 - `pip3` 找不到：先装 `python3-pip`，或改用 `python3 -m pip`。
 - `python3` 与 wheel 的 `cpXX` 不一致：换用匹配的 Python 版本。
 
-> **第一次学习不要从数字孪生开始。** 数字孪生需要编译 HUTB，最重、最容易卡；先跑模块二—五，最后再做模块一和数字孪生。
+> **第一次学习不要从数字孪生开始。** 数字孪生需要编译 OpenHUTB 模拟器，最重、最容易卡；先跑模块二—五，最后再做模块一和数字孪生。
 
 ### 脚本目录约定
 
@@ -105,7 +104,7 @@ sudo apt install -y git wget curl tar unzip build-essential python3-pip python3-
 | 检测、轨迹、选点、规划、导航、交通指标脚本（object_detection、Drive、locate_moving、main_v4_VO、automatic_control_revised、traffic_indicators、signal_control、auto_signal_control、spectator） | `doc/src/course/...`（OpenHUTB/doc 仓库） |
 | AirSim 多机示例（multi_agent_drone、add_drone、hello_drone） | `air` 仓库的 `PythonClient/multirotor/` |
 
-`hutb/PythonAPI/examples/` 里**没有** `rgb_camera_example.py`、`sensor_bounding_box.py`、`3d_lidar.py`、`waypoint_follow.py`、`traffic_indicators.py`、`spectator.py` 这些文件，不要在这里找。以你本地发行包/仓库的实际路径为准；找不到时先 `ls` 看目录。
+[hutb/PythonAPI/examples/](https://github.com/OpenHUTB/hutb/tree/hutb/PythonAPI/examples/) 里**没有** `rgb_camera_example.py`、`sensor_bounding_box.py`、`3d_lidar.py`、`waypoint_follow.py`、`traffic_indicators.py`、`spectator.py` 这些文件，不要在这里找。以你本地发行包/仓库的实际路径为准；找不到时先 `ls` 看目录。
 
 ## 快速开始：30 分钟看到“车机同框”
 
@@ -275,9 +274,10 @@ python3 PythonAPI/examples/air/air_ground_sync.py
 
     如果按文档仓库的写法运行，则要先进入 `OpenHUTB/doc` 仓库根目录，再执行 `python3 src/util/config.py -x *.xodr`；`src/` 是 doc 仓库的目录，不在 hutb 包里。
     保存时间取决于机器性能和地图大小；保存后在编辑器中检查车道与路口。
+
 **运行效果**：加载 `.xodr` 后，模拟器里能看到道路、路口和车辆出生点；保存地图后重新加载，路网仍然存在。
 
-> 这一步依赖 HUTB 编译。第一次做建议在教师演示后完成，不要自行硬编。
+> 这一步依赖 OpenHUTB 模拟器的编译。需要学习 [Linux 系统构建教程](https://openhutb.github.io/doc/build_linux/) 后完成。
 
 ## 模块二：自动驾驶感知—决策—控制
 
@@ -441,7 +441,7 @@ ss -ltnp | grep -E ':2000|:41451'
 python3 -m pip install backports.ssl_match_hostname
 ```
 
-1. 双客户端连接：
+**1.**双客户端连接：
 
 ```bash
 cd ~/hutb
@@ -452,7 +452,7 @@ python3 PythonAPI/examples/air/01_hello_world.py
 
 实测成功输出：`CARLA connection successful: Carla/Maps/...`、`Number of available spawn points: ...`、`AirSim connection successful: Drone is ready to fly.`
 
-2. 起飞、固定航点、正方形航线、降落：
+**2.**起飞、固定航点、正方形航线、降落：
 
 ```bash
 python3 PythonAPI/examples/air/05_drone_takeoff.py
@@ -460,7 +460,7 @@ python3 PythonAPI/examples/air/05_drone_takeoff.py
 
 实测成功输出：`已起飞!` → `当前位置 NED: (80.1, -0.0, -30.0)` → `降落完成!`。
 
-3. 天气与车流：
+**3.**天气与车流：
 
 ```bash
 python3 PythonAPI/examples/air/02_weather_control.py
@@ -469,7 +469,7 @@ python3 PythonAPI/examples/air/03_spawn_traffic.py
 
 实测输出：5 种天气依次切换并恢复晴天；生成 10 辆车、13 个行人，观察 20 秒后清理。
 
-4. 多机：需要 `OpenHUTB/air` 仓库的 `PythonClient/multirotor/`，并在 `settings.json` 里增加 `Drone2`；第一次做先完成单机，再按 air 仓库示例增加第二架。
+**4.**多机：需要 `OpenHUTB/air` 仓库的 `PythonClient/multirotor/`，并在 `settings.json` 里增加 `Drone2`；第一次做先完成单机，再按 air 仓库示例增加第二架。
 
 **运行效果**：终端先打印 CARLA 地图名和出生点数量，再打印 AirSim 已就绪；起飞脚本会依次打印起飞、NED 坐标和降落完成；天气脚本能看到 5 种天气切换；车流脚本会生成车辆和行人。
 
@@ -611,7 +611,10 @@ python3 course/spectator/spectator.py
 ## 常见问题
 
 **Q：只有核显/8 GB 内存能跑吗？**
+
 可以看文档、写脚本，跑模拟器会非常卡。建议用带 NVIDIA 独显、32 GB 内存以上的机器做模块三—五。
+
+
 **Q：运行 `./dl.sh` 报 `BadZipFile`？**
 `dl.sh` 只是下载器，真正的模拟器包由它从服务器拉取。报 `BadZipFile` 通常不是 Ubuntu 的问题，而是下载到的文件不是完整 zip：服务器返回了 404/HTML 页面、下载中断，或网络加速器改写了内容。
 按下面顺序排查：
@@ -735,17 +738,16 @@ export PYTHONPATH=$HOME/hutb/PythonAPI/carla:$HOME/doc/src:$PYTHONPATH
 
 ## 参考
 
-- OpenHUTB 项目主页：https://openhutb.github.io/
-- OpenHUTB/air_doc 教程：https://openhutb.github.io/air_doc/
-- OpenHUTB/hutb 仓库：https://github.com/OpenHUTB/hutb
-- OpenHUTB/doc 示例与课程仓库：https://github.com/OpenHUTB/doc
-- OpenHUTB/air 仓库：https://github.com/OpenHUTB/air
-- 模拟器下载脚本：https://openhutb.github.io/dl.sh
-- CARLA 官方文档：https://carla.readthedocs.io/
-- CARLA Python API：https://carla.readthedocs.io/en/latest/python_api/
-- AirSim 官方文档：https://microsoft.github.io/AirSim/
-- AirSim Python API：https://microsoft.github.io/AirSim/apis/
-- Open3D 文档：https://www.open3d.org/docs/
-- OpenStreetMap：https://www.openstreetmap.org/
-- OpenDRIVE 规范：https://www.asam.net/standards/detail/opendrive/
-- YOLO/Darknet：https://pjreddie.com/darknet/yolo/
+- [OpenHUTB 项目主页](https://openhutb.github.io/)
+- [OpenHUTB/air_doc 教程](https://openhutb.github.io/air_doc/)
+- [OpenHUTB/hutb 仓库](https://github.com/OpenHUTB/hutb)
+- [OpenHUTB/doc 示例与课程仓库](https://github.com/OpenHUTB/doc)
+- [OpenHUTB/air 仓库](https://github.com/OpenHUTB/air)
+- [模拟器下载脚本](https://openhutb.github.io/dl.sh)
+- [Python API](https://openhutb.github.io/doc/python_api/)
+- [AirSim 文档](https://openhutb.github.io/air_doc/)
+- [AirSim Python API](https://openhutb.github.io/doc/python_api/#air)
+- [Open3D 文档](https://www.open3d.org/docs/)
+- [OpenStreetMap](https://www.openstreetmap.org/)
+- [OpenDRIVE 规范](https://www.asam.net/standards/detail/opendrive/)
+- [YOLO/Darknet](https://pjreddie.com/darknet/yolo/)
